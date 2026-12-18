@@ -6,7 +6,7 @@ import java.util.Scanner;
 public class ClientUE {
     public static void main(String[] args) throws IOException {
 
-        Socket socket = new Socket("localhost", 5003);
+        Socket socket = new Socket("172.31.195.202", 5003);
 
         BufferedReader in = new BufferedReader(
             new InputStreamReader(socket.getInputStream()));
@@ -23,7 +23,7 @@ public class ClientUE {
             System.out.println("Tapez FIN pour quitter");
 
             while (true) {
-                System.out.print("Requete : ");
+                System.out.print("\n\nRequete : ");
                 String requete = clavier.nextLine();
 
                 out.println(requete);
@@ -32,7 +32,7 @@ public class ClientUE {
                     break;
 
                 String resultat = in.readLine();
-                System.out.println("Resultat Serveur : " + resultat);
+                System.out.println("\n\nResultat Serveur : " + resultat);
             }
 
         } finally {
