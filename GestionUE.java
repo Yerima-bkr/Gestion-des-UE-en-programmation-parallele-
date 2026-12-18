@@ -75,7 +75,7 @@ public class GestionUE {
         String resultat = "";
 
         for (UE ue : ues.values()) {
-            resultat += ue.toString() + "\n";
+            resultat += ue.toString() + "\t";
         }
 
         return resultat;

@@ -14,7 +14,7 @@ public class Service {
 
     public String makeRequest(String microService, String payload) throws IOException {
         String uri;
-        switch (microService) {
+        switch (microService.toUpperCase()) {
             case "ENSEIGNANT":
                 uri = serviceEnseignant;
                 break;

@@ -1,5 +1,5 @@
 
-public class UE {
+public class UE extends Service {
     private String code;
     private String intitule;
     private int credits;
@@ -28,14 +28,18 @@ public class UE {
     }
 
     public synchronized void rattacherEnseignant(String id) {
-        // appel du systeme de gestion des enseignant afin de verifier si l'id est
-        // valide
-        Boolean verified = true;
+       
+        try {
+            String response = this.makeRequest("ENSEIGNANT", id);
+            Boolean verified = true;
 
-        if (verified) {
-            this.enseignantId = id;
-        } else {
-            throw new Error("L'enseignant #" + id + " n'existe pas !");
+            if (verified) {
+                this.enseignantId = id;
+            } else {
+                throw new Error("L'enseignant #" + id + " n'existe pas !");
+            }
+        } catch (Exception e) {
+            System.out.println("Error occured while trying to get validity");
         }
     }
 

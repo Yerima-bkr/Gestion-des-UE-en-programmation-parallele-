@@ -27,7 +27,7 @@ public class ServirClientUE extends Thread {
             while ((requete = in.readLine()) != null) {
                 if (requete.equals("FIN"))
                     break;
-
+                System.out.println("\n\nREQUETE ENTRANTE:" + requete);
                 String resultat = traiterRequete(requete);
                 out.println(resultat);
             }
@@ -45,9 +45,12 @@ public class ServirClientUE extends Thread {
     }
 
     private String traiterRequete(String requete) {
+        if (requete=="") {
+            return  "ERREUR: Precisez une commande";
+        }
         try {
             String[] p = requete.split(";", -1);
-
+            p[0] = p[0].toUpperCase();
             switch (p[0]) {
                 case "CREER":
                     if (p.length != 4)
