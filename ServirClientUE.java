@@ -57,33 +57,34 @@ public class ServirClientUE extends Thread {
             String[] p = requete.split(";", -1);
             p[0]=p[0].toUpperCase();
             switch (p[0]) {
+                case "5":
                 case "CREER":
                     if (p.length != 4)
                         return "ERREUR : CREER;code;nom;credits";
                     return gestion.creer(p[1], p[2],
                             Integer.parseInt(p[3]));
-
+                case "1":
                 case "MODIFIER":
                     if (p.length != 4)
                         return "ERREUR : MODIFIER;code;nom;credits";
                     return gestion.modifier(p[1], p[2],
                             Integer.parseInt(p[3]));
-
+                case "4":
                 case "ENSEIGNANT":
                     if (p.length != 3)
                         return "ERREUR : ENSEIGNANT;code;id";
                     return gestion.rattacherEnseignant(p[1], p[2]);
-
+                case "2":
                 case "SEMESTRE":
                     if (p.length != 3)
                         return "ERREUR : SEMESTRE;code;semestre";
                     return gestion.rattacherSemestre(p[1], Integer.parseInt(p[2]));
-
+                case "3":
                 case "NIVEAU":
                     if (p.length != 3)
                         return "ERREUR : NIVEAU;code;niveau";
                     return gestion.rattacherNiveau(p[1], p[2]);
-
+                case "6":
                 case "LISTER":
                     return gestion.lister();
 

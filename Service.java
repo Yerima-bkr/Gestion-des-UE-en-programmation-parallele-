@@ -7,29 +7,30 @@ import java.io.PrintWriter;
 import java.net.Socket;
 
 public class Service {
-    private static String serviceEnseignant = "";
-    private static String serviceClasse = "";
-    private static String serviceSemestre = "";
+
     private Integer PORT = 5003;
 
     public String makeRequest(String microService, String payload) throws IOException {
-        String uri;
+        String service;
         switch (microService) {
             case "ENSEIGNANT":
-                uri = serviceEnseignant;
+                //uri = serviceEnseignant;
+                service="Gestion des enseignants";
                 break;
             case "CLASSE":
-                uri = serviceClasse;
+                service="Gestion des classes";
+                //uri = serviceClasse;
                 break;
             case "SEMESTRE":
-                uri = serviceSemestre;
+                //uri = serviceSemestre;
+                service="Gestion des semestres";
                 break;
 
             default:
                 return "";
         }
         
-        Socket socket = new Socket(uri, PORT);
+        Socket socket = new Socket(service, PORT);
         BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
 
         PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(socket.getOutputStream())), true);

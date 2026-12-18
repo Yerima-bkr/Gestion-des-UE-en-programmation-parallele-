@@ -23,28 +23,28 @@ public class ClientUE {
             System.out.println("********************************");
             System.out.println("\tGESTION DES UE");
             System.out.println("********************************");
-
-            while (true) {
+            String fin;
+            
                 //on recupère le nombre de méthodes
                 String count = in.readLine();
                 int taille = Integer.parseInt(count);
                 String methodes[] = new String[taille];
-
+            
                 //on recupère les methodes
                 for(int i =0; i<taille; i++)
                     methodes[i] = in.readLine();
-
+            do{
                 //on affiche les méthodes
-                
+                int i =0;
                 for(String opt : methodes)
-                    IO.println("-> "+opt);
+                    IO.println(++i +" "+opt);
 
                 System.out.println("\nTapez FIN pour quitter");
 
 
                 System.out.print("\nRequete : ");
                 String requete = clavier.nextLine();
-
+                fin = requete;
                 out.println(requete);
 
                 if (requete.equals("FIN"))
@@ -52,7 +52,7 @@ public class ClientUE {
 
                 String resultat = in.readLine();
                 System.out.println("\n\nResultat Serveur : " + resultat);
-            }
+            }while(!fin.equals("FIN"));
 
         } finally {
             socket.close();
