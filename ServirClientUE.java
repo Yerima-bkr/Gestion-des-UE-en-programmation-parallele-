@@ -1,6 +1,7 @@
 
 import java.io.*;
 import java.net.*;
+import java.lang.reflect.Method;
 
 public class ServirClientUE extends Thread {
     private Socket socket;
@@ -21,7 +22,14 @@ public class ServirClientUE extends Thread {
                     new BufferedWriter(
                             new OutputStreamWriter(socket.getOutputStream())),
                     true);
-
+            //on recupère toutes les methode de UE
+            Class<?> maClass = GestionUE.class;
+            Method[] mesMethodes = maClass.getDeclaredMethods();
+            out.println(mesMethodes.length);
+            
+            for(Method m : mesMethodes){
+                out.println(m.getName());
+            }
             String requete;
 
             while ((requete = in.readLine()) != null) {
@@ -50,7 +58,7 @@ public class ServirClientUE extends Thread {
         }
         try {
             String[] p = requete.split(";", -1);
-            p[0] = p[0].toUpperCase();
+
             switch (p[0]) {
                 case "CREER":
                     if (p.length != 4)
@@ -83,7 +91,7 @@ public class ServirClientUE extends Thread {
                     return gestion.lister();
 
                 default:
-                    return "ERREUR : Methode inconnue";
+                    return "ERREUR : Methode inconnue " + p[0];
             }
 
         } catch (NumberFormatException e) {
