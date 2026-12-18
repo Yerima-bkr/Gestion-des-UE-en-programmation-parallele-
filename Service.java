@@ -11,8 +11,13 @@ public class Service {
     private Integer PORT = 5003;
 
     public String makeRequest(String microService, String payload) throws IOException {
+<<<<<<< HEAD
         String service;
         switch (microService) {
+=======
+        String service;
+        switch (microService.toUpperCase()) {
+>>>>>>> 8862d88a7daa39f50c40d9995c5901f765723df7
             case "ENSEIGNANT":
                 //uri = serviceEnseignant;
                 service="Gestion des enseignants";
