@@ -1,12 +1,13 @@
 
 import java.io.*;
+import java.lang.reflect.Method;
 import java.net.*;
 import java.util.Scanner;
 
 public class ClientUE {
     public static void main(String[] args) throws IOException {
 
-        Socket socket = new Socket("172.31.195.202", 5003);
+        Socket socket = new Socket("127.0.0.1", 5003);
 
         BufferedReader in = new BufferedReader(
             new InputStreamReader(socket.getInputStream()));
@@ -19,11 +20,29 @@ public class ClientUE {
         Scanner clavier = new Scanner(System.in);
 
         try {
-            System.out.println("GESTION DES UE");
-            System.out.println("Tapez FIN pour quitter");
+            System.out.println("********************************");
+            System.out.println("\tGESTION DES UE");
+            System.out.println("********************************");
 
             while (true) {
-                System.out.print("\n\nRequete : ");
+                //on recupère le nombre de méthodes
+                String count = in.readLine();
+                int taille = Integer.parseInt(count);
+                String methodes[] = new String[taille];
+
+                //on recupère les methodes
+                for(int i =0; i<taille; i++)
+                    methodes[i] = in.readLine();
+
+                //on affiche les méthodes
+                
+                for(String opt : methodes)
+                    IO.println("-> "+opt);
+
+                System.out.println("\nTapez FIN pour quitter");
+
+
+                System.out.print("\nRequete : ");
                 String requete = clavier.nextLine();
 
                 out.println(requete);
